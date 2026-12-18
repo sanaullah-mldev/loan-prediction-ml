@@ -65,6 +65,8 @@ if st.button("Predict Loan Status"):
             f"Feature count mismatch: got {features.shape[1]}, expected {scaler.n_features_in_}."
         )
     else:
+        # Scale input features before running model prediction
+        scaled_features = scaler.transform(features)
         raw_prediction = model.predict(scaled_features)[0]
         probability = float(model.predict_proba(scaled_features)[0, 1])
 
