@@ -68,12 +68,19 @@ if st.button("Predict Loan Status"):
         # Scale input features before running model prediction
         scaled_features = scaler.transform(features)
         raw_prediction = model.predict(scaled_features)[0]
-        probability = float(model.predict_proba(scaled_features)[0, 1])
+        probabilities = model.predict_proba(scaled_features)[0]
 
-        is_approved = (
-            raw_prediction == 1
-            or str(raw_prediction).strip().upper() in {"1", "Y", "YES", "APPROVED"}
-        )
+        # Align probability lookup with trained model class labels
+        classes_list = [str(c).strip().upper() for c in model.classes_]
+        if "Y" in classes_list:
+            approved_idx = classes_list.index("Y")
+        elif "1" in classes_list:
+            approved_idx = classes_list.index("1")
+        else:
+            approved_idx = len(probabilities) - 1
+
+        probability = float(probabilities[approved_idx])
+        is_approved = str(raw_prediction).strip().upper() in {"1", "Y", "YES", "APPROVED"}
 
         if is_approved:
             st.success(f"Loan Approved (Probability: {probability:.2%})")
