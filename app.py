@@ -5,9 +5,9 @@ import streamlit as st  # Render interactive web application UI
 
 st.set_page_config(page_title="Loan Approval Predictor", page_icon="🏦", layout="centered")
 
-ARTIFACT_DIR = os.path.join(os.path.dirname(__file__), "artifacts")
-MODEL_PATH = os.path.join(ARTIFACT_DIR, "loan_rf_model.joblib")
-SCALER_PATH = os.path.join(ARTIFACT_DIR, "loan_scaler.joblib")
+BASE_DIR = os.path.dirname(__file__)
+MODEL_PATH = os.path.join(BASE_DIR, "loan_rf_model.joblib")
+SCALER_PATH = os.path.join(BASE_DIR, "loan_scaler.joblib")
 
 
 @st.cache_resource
