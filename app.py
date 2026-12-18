@@ -27,12 +27,12 @@ except Exception as exc:
     st.error(f"Could not load model artifacts: {exc}")
     st.stop()
 
+dependents = st.selectbox("Dependents", options=[0, 1, 2, 3], index=0)
 applicant_income = st.number_input("Applicant Income", min_value=0.0, value=5000.0, step=100.0)
 coapplicant_income = st.number_input("Coapplicant Income", min_value=0.0, value=0.0, step=100.0)
 loan_amount = st.number_input("Loan Amount (in thousands)", min_value=1.0, value=128.0, step=1.0)
 loan_amount_term = st.number_input("Loan Amount Term (months)", min_value=12.0, value=360.0, step=12.0)
 credit_history = st.selectbox("Credit History", options=[1.0, 0.0], index=0)
-dependents = st.selectbox("Dependents", options=[0, 1, 2, 3], index=0)
 
 gender_male = 1 if st.selectbox("Gender", ["Male", "Female"]) == "Male" else 0
 married_yes = 1 if st.selectbox("Married", ["Yes", "No"]) == "Yes" else 0
@@ -43,7 +43,9 @@ property_area = st.selectbox("Property Area", ["Semiurban", "Urban", "Rural"])
 property_semiurban = 1 if property_area == "Semiurban" else 0
 property_urban = 1 if property_area == "Urban" else 0
 
+# Exact column order matching X_train.columns (12 features)
 features = np.array([[
+    dependents,
     applicant_income,
     coapplicant_income,
     loan_amount,
@@ -55,7 +57,6 @@ features = np.array([[
     self_employed_yes,
     property_semiurban,
     property_urban,
-    dependents,
 ]], dtype=float)
 
 if st.button("Predict Loan Status"):
